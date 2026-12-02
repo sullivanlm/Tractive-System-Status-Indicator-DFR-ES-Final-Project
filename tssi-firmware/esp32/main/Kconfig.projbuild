@@ -1,0 +1,22 @@
+menu "TSSI bench CAN"
+
+    choice TSSI_CAN_BITRATE
+        prompt "CAN bus bitrate"
+        default TSSI_CAN_500KBPS
+
+        config TSSI_CAN_125KBPS
+            bool "125 kbit/s"
+        config TSSI_CAN_250KBPS
+            bool "250 kbit/s"
+        config TSSI_CAN_500KBPS
+            bool "500 kbit/s"
+        config TSSI_CAN_1MBPS
+            bool "1 Mbit/s"
+    endchoice
+
+    config TSSI_HEARTBEAT_ID
+        hex "Standard CAN heartbeat ID"
+        range 0x0 0x7ff
+        default 0x501
+
+endmenu
